@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>81 il koşusu</title>
+<meta name="claude:search" content="Türkiye'nin 81 ilinde plaka sırasıyla geçen sonsuz koşu oyunu. 01 Adana'dan 81 Düzce'ye koşar, engellerden zıplar ya da kayarsın; karaktere kendi yüzünü ve kıyafetini seçersin. Endless runner, side-scrolling platform game across Turkey with illustrated landmarks and road-sign styling.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="tuval" aria-label="Oyun alanı"></canvas>
+
+<div id="hud" hidden>
+  <div class="ust">
+    <div class="plaka"><i>TR</i><b id="hPlaka"></b></div>
+    <div id="kalpler" aria-label="Can"></div>
+    <button id="dur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  </div>
+  <div class="yol"><span id="hYol"></span></div>
+  <div class="alt"><span id="hKalan"></span><span id="hPuan"></span></div>
+</div>
+<div id="tuslar" hidden><span>Kay</span><span>Zıpla</span></div>
+<div id="bildirim" role="status"></div>
+
+<section id="menu" class="ekran">
+  <h1>81 il koşusu</h1>
+  <p id="mBilgi">01 Adana’dan 81 Düzce’ye koş.</p>
+  <div class="itici"></div>
+  <button id="bOyna" class="ana"></button>
+  <div class="ikili"><button id="bYuz">Yüzüm</button><button id="bKiyafet">Kıyafet</button></div>
+  <div class="ikili"><button id="bHarita">Harita</button><button id="bAyar">Ayarlar</button></div>
+</section>
+
+<section id="kiyafet" class="ekran levha" hidden>
+  <header><button class="geri" aria-label="Geri">‹</button><h2>Kıyafet</h2></header>
+  <div id="kListe" class="izgara"></div>
+</section>
+
+<section id="yuz" class="ekran levha" hidden>
+  <header><button class="geri" aria-label="Geri">‹</button><h2>Yüzüm</h2></header>
+  <div id="yOn"><canvas id="yTuval" width="520" height="520"></canvas></div>
+  <label class="dugme" for="foto">Fotoğrafımı ekle</label><input type="file" id="foto" accept="image/*">
+  <p class="not">Yüzünün önden göründüğü bir fotoğraf seç. Fotoğraf yalnızca bu cihazda kalır.</p>
+  <div id="fotoAyar" hidden>
+    <p class="not">Yüzünü sürükleyerek çizginin içine oturt.</p>
+    <label>Yakınlık <input type="range" id="fZoom" min="0" max="100" value="0"></label>
+    <label>Eğim <input type="range" id="fDon" min="-45" max="45" value="0"></label>
+    <button id="fTamam" class="ana">Bu yüzü kullan</button>
+  </div>
+  <div id="cizim"></div>
+  <button id="fSil" hidden>Fotoğrafı kaldır, çizim yüze dön</button>
+</section>
+
+<section id="harita" class="ekran levha" hidden>
+  <header><button class="geri" aria-label="Geri">‹</button><h2>Harita</h2></header>
+  <svg id="svg" viewBox="80 0 1050 585" role="img" aria-label="Türkiye il haritası"></svg>
+  <p id="hOzet" class="not"></p>
+  <label class="onay"><input type="checkbox" id="hepsi"> Bütün illeri aç (istediğin ilden başla)</label>
+  <div id="iller"></div>
+</section>
+
+<section id="ayar" class="ekran levha" hidden>
+  <header><button class="geri" aria-label="Geri">‹</button><h2>Ayarlar</h2></header>
+  <label class="onay"><input type="checkbox" id="aSes"> Ses efektleri</label>
+  <label class="onay"><input type="checkbox" id="aMuzik"> Müzik</label>
+  <label class="onay"><input type="checkbox" id="aTitre"> Titreşim</label>
+  <h3>Nasıl oynanır</h3>
+  <p>Ekranın sağına dokun: zıpla. Havadayken bir daha dokun: ikinci zıplama. Soluna dokun ya da aşağı kaydır: kay. Bilgisayarda yukarı ve aşağı ok, duraklatmak için P.</p>
+  <p>Her ilin yöresel ürününü topla. Her 30 üründe bir can kazanırsın. Canın biterse bulunduğun ilin başından devam edersin.</p>
+</section>
+
+<section id="durak" class="ekran perde" hidden>
+  <h2>Mola</h2><p id="dBilgi"></p>
+  <button id="bDevam" class="ana">Devam et</button>
+  <button id="bBastan">Bu ili baştan koş</button>
+  <button id="bMenu">Ana menü</button>
+</section>
+
+<section id="bitti" class="ekran perde" hidden>
+  <h2 id="bBaslik"></h2><p id="bBilgi"></p>
+  <button id="bTekrar" class="ana"></button>
+  <button id="bMenu2">Ana menü</button>
+</section>
+
+<script src="harita.js"></script>
+<script src="sehirler.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
