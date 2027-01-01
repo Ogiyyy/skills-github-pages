@@ -9,6 +9,7 @@ function arma(k,b=44){const s=kar(k.id||k.ad)%4,id='a'+(k.id||kar(k.ad))+b,yol=[
   return `<svg class="arma" viewBox="0 0 48 50" width="${b}" height="${b*50/48}" aria-hidden="true"><clipPath id="${id}"><path d="${yol}"/></clipPath><g clip-path="url(#${id})"><rect width="48" height="50" fill="${k.r1}"/>${de}<rect y="16" width="48" height="16" fill="#101218"/></g><path d="${yol}" fill="none" stroke="#101218" stroke-width="2.500"/><text x="24" y="28.500" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Barlow Condensed,sans-serif">${kisalt(k.ad)}</text></svg>`}
 // Omuzdan yukarı, önden portre. Merkez x=0, çene altı y~30; yaklaşık 160x190 birim
 function portre(c,o){
+  if(window.PORTRE3){const m=c.getTransform(),px=Math.min(760,Math.ceil(220*Math.hypot(m.a,m.b)/40)*40),f='d'in o||o.forma,{ad,ben,...q}=o,i=PORTRE3({...q,forma:f&&!o.giy?1:0,kisakol:f&&!o.giy?1:0},px);if(i){c.imageSmoothingQuality='high';c.drawImage(i,-100,-100,200,220);return}}
   const y=o.yuz,ten=TEN[y.ten],kir=o.yas>52,sac=kir?'#9a9a9e':SACR[y.renk],cocuk=o.yas<15,el=(x,yy,a,b,r)=>{c.fillStyle=r;c.beginPath();c.ellipse(x,yy,a,b,0,0,7);c.fill()},ci=(p,r,w)=>{c.strokeStyle=r;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()};
   const gw=cocuk?52:72,r1=o.r1||'#3b5d8f',r2=o.r2||'#fff';
   if(y.sac==3&&!o.ortu){c.fillStyle=sac;c.beginPath();c.roundRect(-46,-40,92,98,34);c.fill()}
