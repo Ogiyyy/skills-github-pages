@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="toprak">#B4622C</color>
+  <style name="Oyun" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/toprak</item>
+    <item name="android:statusBarColor">#14161D</item>
+    <item name="android:navigationBarColor">#14161D</item>
+  </style>
+</resources>
