@@ -1,0 +1,21 @@
+/* Maç ekranı */
+#sahaKap{position:fixed;inset:0;background:#0d1430;max-width:620px;margin:auto;touch-action:none;overflow:hidden;z-index:4;user-select:none;-webkit-user-select:none}
+#saha{width:100%;height:100%;display:block;touch-action:none}
+#sahaUst{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;pointer-events:none}
+.tabela{display:flex;align-items:center;background:#14161d;color:#fff;border-radius:8px;overflow:hidden;font:800 19px/1 "Barlow Condensed",sans-serif;height:38px}
+.tabela i{width:7px;align-self:stretch}.tabela b{padding:0 10px}.tabela strong{background:#fff;color:#14161d;padding:0 11px;font-size:23px;line-height:38px;font-variant-numeric:tabular-nums}.tabela span{background:#ffe14a;color:#14161d;padding:0 10px;line-height:38px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+#radar{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 54px);right:12px;width:62px;height:94px;border-radius:6px;overflow:hidden}
+#bDur{position:absolute;top:max(8px,env(safe-area-inset-top));right:12px;width:46px;min-height:44px;padding:0;border:0;border-radius:8px;background:#14161d}
+#bDur::before{content:"";display:block;width:14px;height:16px;margin:auto;border:solid #fff;border-width:0 5px}
+#yazi3{position:absolute;top:19%;left:50%;translate:-50% -8px;opacity:0;transition:opacity .18s,translate .18s;background:#14161d;color:#fff;font:800 20px/1.15 "Barlow Condensed",sans-serif;padding:9px 16px;border-radius:8px;width:max-content;max-width:72%;text-align:center;pointer-events:none}
+#yazi3.gor{opacity:1;translate:-50% 0}#yazi3.buyuk{font-size:38px;font-weight:900;background:#ffe14a;color:#14161d;padding:12px 22px;max-width:86%}#yazi3.kotu{background:#d8202c;color:#fff}#yazi3.iyi{background:#138a46}#yazi3.sari{background:#ffe14a;color:#14161d}
+#cubuk{position:absolute;left:24%;top:80%;width:116px;height:116px;margin:-58px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(10,14,24,.22);opacity:.6;pointer-events:none;display:grid;place-items:center}#cubuk.on{opacity:1}#cubuk i{width:50px;height:50px;border-radius:50%;background:#fff;opacity:.9}
+#tuslar button{position:absolute;padding:0;border:0;border-radius:50%;color:#14161d;background:rgba(255,255,255,.93);font:900 17px/1 "Barlow Condensed",sans-serif;touch-action:none;width:74px;height:74px;min-height:0;box-shadow:0 4px 0 rgba(10,14,24,.45)}
+#tuslar button.bas{transform:translateY(3px) scale(.96);box-shadow:none}
+#tuslar #bSut{width:96px;height:96px;right:18px;bottom:calc(34px + env(safe-area-inset-bottom));background:#ffe14a;font-size:21px}
+#tuslar #bPas{right:122px;bottom:calc(26px + env(safe-area-inset-bottom))}
+#tuslar #bCal{right:104px;bottom:calc(112px + env(safe-area-inset-bottom))}
+#tuslar #bDep{right:20px;bottom:calc(144px + env(safe-area-inset-bottom));background:conic-gradient(#4af2a1 calc(var(--d,1)*360deg),rgba(255,255,255,.4) 0)}
+#gucK{position:absolute;right:122px;bottom:calc(206px + env(safe-area-inset-bottom));width:16px;height:130px;border-radius:8px;background:rgba(10,14,24,.6);overflow:hidden;opacity:0;pointer-events:none}#gucK i{display:block;height:100%;transform-origin:bottom;background:linear-gradient(#ff3b2f,#ffe14a 30%,#4af2a1)}
+#durak{position:absolute;inset:0;background:rgba(13,18,38,.92);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}#durak h2{font-size:42px}#durak p{margin:0}
+#sahaKap.golde #tuslar,#sahaKap.golde #cubuk,#sahaKap.golde #radar{opacity:0}
